@@ -386,7 +386,7 @@ footer{border-top:1px solid var(--line);background:var(--bg2);overflow:hidden}
   </div>
   <div class="toggleRow reveal">Mensal · Trimestral · Anual</div>
   <div class="plans" id="plans"></div>
-  <p class="demoNote">Pagamento via Pix ou cartão. O plano fica memorizado na tua conta Google.</p>
+  <p class="demoNote">Pagamento via Pix manual: pague, envie o comprovante no WhatsApp e o plano é liberado na tua conta Google após conferência.</p>
 </section>
 
 <section id="faq">
@@ -545,11 +545,11 @@ const basePrompt=it=>`Efeito: "${it[0]}" (${catName(it[1])} · gesto: ${it[3]}).
 6) ESTADOS E LIMITES: hover/toque/teclado definidos, guarda contra clique duplo, mobile <768px redesenhado (não só encolhido), sem overflow em 360px, alvos ≥44px, prefers-reduced-motion com estado final estático, fallback sem WebGL, contraste AA testado sobre shader/mídia.
 ${formula(it)}
 7) ANTI-SLOP E CRITÉRIO: nada de fonte default pra tudo, gradiente roxo-azul genérico, card dentro de card ou bounce datado; animação de UI abaixo de 300ms, ease-out na entrada, nada nasce de scale(0), teclado nunca anima; foco visível, aria-label em ícone, formulário com autocomplete e erro inline.`;
-const promptGemini=it=>`Você é o ASTRA no Gemini. Construa este efeito completo e me entregue funcionando, com prévia visual antes de eu aprovar.
+const promptGemini=it=>`Você é o ASTRA no Gemini. Quero que você CRIE O SITE COMPLETO com este efeito — não só descreva nem entregue só o efeito solto. Gere primeiro todas as fotos/imagens necessárias com Nano Banana, monte o site com elas e me entregue uma PRÉVIA do site funcionando pra eu aprovar antes da versão final.
 
 ${basePrompt(it)}
-8) ROTA GEMINI — ASSETS PRIMEIRO: liste e gere com Nano Banana todos os assets do template (objeto-herói isolado, fundo/sala, textura do material, variações de capítulo) em poses/ângulos consistentes, depois monte o site com esses assets. Se o tema pedir imagem, personagem, textura ou objeto, gere com Nano Banana focado no objeto isolado, sem cenário grudado, e use essa imagem no centro. Se eu mandar foto de referência, preserve a aparência real da pessoa/objeto.
-9) ENTREGA: código completo num bloco só, comentado onde ajustar cor/velocidade/intensidade, versão mobile e desktop, e uma prévia do efeito acontecendo. Se algo não couber, diga o limite em vez de entregar pela metade.
+8) ROTA GEMINI — FOTOS NECESSÁRIAS PRIMEIRO: antes do código, liste cada foto/imagem que o site precisa (hero, objeto-herói isolado, fundo/sala, textura do material, capítulos, produto, personagem) e GERE TODAS com Nano Banana, em poses/ângulos/paleta consistentes, objeto isolado sem cenário grudado quando for recorte. Não use placeholder, desenho CSS/SVG no lugar de foto nem imagem genérica de banco: a foto gerada entra no centro da cena, com escala e perspectiva certas. Se eu mandar foto de referência, preserve a aparência real da pessoa/objeto. Depois monte o site completo usando exatamente essas fotos.
+9) ENTREGA COM PRÉVIA DO SITE: entregue primeiro a prévia visual do site pronto (hero + efeito acontecendo + seções), em imagem ou preview navegável, pra eu aprovar ou pedir ajuste; junto, o código completo num bloco só, comentado onde ajustar cor/velocidade/intensidade, versão mobile e desktop. Só considere entregue depois da prévia aprovada. Se algo não couber, diga o limite em vez de entregar pela metade.
 10) CHECKLIST FINAL: confira screenshots em 0/25/50/75/100% do scroll ou da interação, desktop e celular, sem overflow, sem sobreposição e com o efeito visível de verdade.`;
 const promptClaude=it=>`Você é o Claude Code trabalhando direto no meu projeto. Primeiro inspecione a estrutura e a stack existente; depois implemente este efeito nos arquivos certos, sem reescrever o que já funciona.
 
@@ -1565,9 +1565,9 @@ function openItem(i){const it=ITEMS[i];
 /* ---------- planos / checkout visual ---------- */
 const PLANS=[
  {name:"Grátis",price:"0,00",period:"pra sempre",cta:"Começar grátis",feats:["Efeitos marcados GRÁTIS","Prompt Gemini + Prompt Claude","Sandbox de demonstração","Login só com Google, sem cartão"]},
- {name:"Pro Mensal",price:"99,99",period:"/mês",cta:"Assinar mensal",feats:["Biblioteca inteira destravada","Prompt Gemini + Claude de todos","Código-fonte de cada efeito","Efeitos novos toda semana","Licença pra projetos de cliente"]},
- {name:"Pro Trimestral",price:"249,99",period:"/3 meses",hot:1,cta:"Assinar trimestral",feats:["Tudo do Pro Mensal","Kits Navbar+Hero+Scroll+Footer","Economia contra o mensal","Suporte direto da ZaCode"]},
- {name:"Pro Anual",price:"699,99",period:"/ano",cta:"Assinar anual",feats:["Tudo do Pro, o ano inteiro","Maior economia","Atualizações futuras incluídas","Licença comercial estendida"]}];
+ {name:"Pro Mensal",price:"99,99",pix:"00020126580014br.gov.bcb.pix0136602f1934-d35a-4e4a-97e1-3cf535231e02520400005303986540599.995802BR5904ISAC6011NOVA IGUACU62190515ZACMOTIONMENSAL6304967C",qr:"pix/qr-mensal.svg",period:"/mês",cta:"Assinar mensal",feats:["Biblioteca inteira destravada","Prompt Gemini + Claude de todos","Código-fonte de cada efeito","Efeitos novos toda semana","Licença pra projetos de cliente"]},
+ {name:"Pro Trimestral",price:"249,99",pix:"00020126580014br.gov.bcb.pix0136602f1934-d35a-4e4a-97e1-3cf535231e025204000053039865406249.995802BR5904ISAC6011NOVA IGUACU62160512ZACMOTIONTRI630432E4",qr:"pix/qr-trimestral.svg",period:"/3 meses",hot:1,cta:"Assinar trimestral",feats:["Tudo do Pro Mensal","Kits Navbar+Hero+Scroll+Footer","Economia contra o mensal","Suporte direto da ZaCode"]},
+ {name:"Pro Anual",price:"699,99",pix:"00020126580014br.gov.bcb.pix0136602f1934-d35a-4e4a-97e1-3cf535231e025204000053039865406699.995802BR5904ISAC6011NOVA IGUACU62180514ZACMOTIONANUAL6304AFB8",qr:"pix/qr-anual.svg",period:"/ano",cta:"Assinar anual",feats:["Tudo do Pro, o ano inteiro","Maior economia","Atualizações futuras incluídas","Licença comercial estendida"]}];
 function renderPlans(){
  $("#plans").innerHTML=PLANS.map((p,i)=>`
  <div class="plan${p.hot?" hot":""} reveal in">
@@ -1584,28 +1584,19 @@ function openCheckout(i){const p=PLANS[i],val=p.price;
  if(val==="0,00"){conta.plan="Grátis";saveConta();
   toast("Plano grátis ativo na tua conta Google: copia os prompts liberados ⚡");
   document.querySelector("#biblioteca").scrollIntoView({behavior:"smooth"});return}
+ const whats="https://wa.me/5521982814880?text="+encodeURIComponent(
+  "Olá! Paguei o ZACMOTION "+p.name+" (R$ "+val+") via Pix e vou enviar o comprovante. Meu e-mail do login Google: "+(conta.email||""));
  openModal(`<button class="modalX" onclick="closeModal()">✕</button>
- <h3>Plano ${p.name}</h3>
- <p class="sub">R$ ${val} ${p.period}.</p>
- <div class="payTabs"><button class="on" data-pay="pix">Pix</button><button data-pay="card">Cartão</button></div>
- <div id="payBody"></div>
- <button class="copyBtn" style="width:100%" id="payGo">Pagar R$ ${val}</button>`);
- const body=$("#payBody");
- const show=kind=>{body.innerHTML=kind==="pix"
-  ?`<div style="text-align:center;padding:8px 0 18px">
-     <div style="width:150px;height:150px;margin:0 auto 14px;border-radius:16px;background:
-      repeating-conic-gradient(#f4f2ea 0 25%,#14141c 0 50%) 0 0/26px 26px;border:8px solid #f4f2ea"></div>
-     <span style="color:var(--mut);font-size:13.5px">QR ilustrativo da vitrine</span></div>`
-  :`<input class="payField" placeholder="Número do cartão" inputmode="numeric" maxlength="19">
-    <div style="display:flex;gap:10px"><input class="payField" placeholder="Validade MM/AA" maxlength="7">
-    <input class="payField" placeholder="CVV" maxlength="4" inputmode="numeric"></div>
-    <input class="payField" placeholder="Nome impresso no cartão">`};
- show("pix");
- $$("[data-pay]").forEach(b=>b.onclick=()=>{
-  $$("[data-pay]").forEach(x=>x.classList.toggle("on",x===b));show(b.dataset.pay)});
- $("#payGo").onclick=()=>{conta.plan=p.name;saveConta();closeModal();
-  toast("Demonstração: nenhum pagamento foi feito. Plano "+p.name+" ficou memorizado na tua conta Google.")}}
-
+ <h3>Plano ${p.name} — Pix manual</h3>
+ <p class="sub">R$ ${val} ${p.period}. Escaneie o QR ou copie o código Pix. Depois envie o comprovante no WhatsApp: a liberação é manual, após conferência, na tua conta Google.</p>
+ <div style="text-align:center;padding:8px 0 14px">
+  <img src="${p.qr}" alt="QR Code Pix ${p.name} R$ ${val}" style="width:220px;height:220px;border-radius:16px;border:8px solid #fff;background:#fff">
+ </div>
+ <textarea class="payField" id="pixCode" readonly rows="3" style="width:100%;resize:none;font-size:12px">${p.pix}</textarea>
+ <button class="copyBtn" style="width:100%;margin-bottom:10px" id="copyPix">Copiar código Pix</button>
+ <a class="copyBtn" style="display:block;width:100%;text-align:center;text-decoration:none" href="${whats}" target="_blank" rel="noopener">Enviar comprovante no WhatsApp</a>
+ <p class="sub" style="margin-top:12px">Confira no teu banco: recebedor Isac, R$ ${val}. Não feche antes de enviar o comprovante.</p>`);
+ $("#copyPix").onclick=e=>copyText(p.pix,e.target)}
 /* ---------- FAQ ---------- */
 const FAQ=[["O que eu recebo ao copiar o prompt?",
  "Dois prompts completos e separados: um escrito pro Gemini/ASTRA, com rota de imagem no Nano Banana e prévia; outro pro Claude Code, pra ele inspecionar teu projeto, editar os arquivos e rodar o build. Comportamento, números, limites mobile e checklist nos dois."],
