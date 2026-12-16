@@ -1,0 +1,14 @@
+rules_version = '2';
+// ZACMOTION — cada pessoa só lê/escreve o próprio documento.
+// Coleção: users/{uid} = { name, email, photoURL, plan, favorites,
+// history, copies, joinedAt, lastLoginAt, updatedAt }
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{uid} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
