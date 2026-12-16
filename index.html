@@ -116,6 +116,13 @@ section{max-width:1180px;margin:0 auto;padding:clamp(56px,9vw,110px) clamp(18px,
 .badge{position:absolute;right:12px;top:10px;z-index:5;font-size:10px;font-weight:900;letter-spacing:.12em;
   padding:5px 10px;border-radius:999px;background:rgba(200,255,46,.14);color:var(--acc);border:1px solid rgba(200,255,46,.4)}
 .badge.pro{background:rgba(124,92,255,.18);color:#b7a6ff;border-color:rgba(124,92,255,.5)}
+/* capa = screenshot da parte principal do site gerado pelo prompt (teste real).
+   Hover/toque revela a demonstração viva do efeito por baixo. */
+.coverShot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;z-index:4;cursor:pointer;transition:opacity .55s cubic-bezier(.22,1,.36,1);animation:coverDrift 9s ease-in-out infinite alternate}
+@keyframes coverDrift{from{transform:scale(1.02) translateY(0)}to{transform:scale(1.09) translateY(-2.5%)}}
+.stage:hover .coverShot,.stage:focus-within .coverShot,.stage.coverOff .coverShot{opacity:0;pointer-events:none}
+.coverTag{position:absolute;left:12px;bottom:10px;z-index:5;font-size:10px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:rgba(10,10,14,.62);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(8px);border-radius:999px;padding:6px 11px;pointer-events:none;transition:opacity .4s}
+.stage:hover .coverTag,.stage.coverOff .coverTag{opacity:0}
 .cardBody{padding:18px;display:flex;flex-direction:column;gap:9px;flex:1}
 .cardBody h3{font-size:19px;letter-spacing:-.01em}
 .cardBody p{color:var(--mut);font-size:14px;line-height:1.5;flex:1}
@@ -1478,6 +1485,37 @@ function recordCopy(it,platform){
  saveConta();
 }
 
+
+/* ---------- capas: screenshot do site gerado pelo prompt ----------
+   Nova lógica (ideia do Isac, 2026-12-16): capa NÃO é imagem solta pedida ao
+   Nano Banana. Roda-se o prompt, ele gera o SITE completo (com as imagens
+   Nano Banana dentro, funcionando), tira-se screenshot só da parte principal
+   (hero) e esse screenshot vira a capa do card. Isso testa o prompt de verdade:
+   site reprovado no QA (objeto desenhado em código, emoji, stock, marca alheia,
+   herói tampado) NÃO vira capa — corrige o prompt/site e gera de novo.
+   Hover/toque na capa revela a demonstração viva do efeito por baixo.
+   Preencher conforme cada teste aprovar: chave = demo (it[2]), valor = arquivo
+   em covers/ (webp, hero 16:10 aprox.). Pipeline: covers/README.md */
+const COVERS={
+ tplEtoffe:"covers/etoffe.webp",
+ /* tplDyenn:"covers/dyenn.webp",
+    tplGlazier:"covers/glazier.webp", tplOndine:"covers/ondine.webp",
+    tplRotunda:"covers/rotunda.webp", tplHouse:"covers/house.webp",
+    tplColdfront:"covers/coldfront.webp", tplOdaline:"covers/odaline.webp",
+    tplSprig:"covers/sprig.webp" */
+};
+function applyCover(st,it){
+ const src=COVERS[it[2]];if(!src||!st)return;
+ const img=document.createElement("img");
+ img.className="coverShot";img.src=src;img.loading="lazy";img.decoding="async";
+ img.alt="Parte principal do site gerado pelo prompt: "+it[0];
+ img.onerror=()=>{img.remove();const t=st.querySelector(".coverTag");if(t)t.remove()};
+ const tag=document.createElement("span");
+ tag.className="coverTag";tag.textContent="site gerado pelo prompt · testa o efeito";
+ img.addEventListener("pointerdown",e=>{e.preventDefault();st.classList.add("coverOff")});
+ st.append(img,tag);
+}
+
 /* ---------- render biblioteca ---------- */
 let activeCat="todas",onlyFree=false,onlyFav=false,query="";
 const catName=c=>(CATS.find(x=>x[0]===c)||[])[1]||c;
@@ -1527,6 +1565,7 @@ function render(){
  list.forEach(({it,i})=>{
   const st=document.querySelector(`[data-stage="${i}"]`);
   try{D[it[2]](st)}catch(e){console.error(it[0],e)}
+  applyCover(st,it);
  });
  $$("[data-copy]").forEach(b=>b.onclick=()=>{const it=ITEMS[+b.dataset.copy];
   copyText(promptFor(it,b.dataset.platform),b,{it,platform:b.dataset.platform})});
