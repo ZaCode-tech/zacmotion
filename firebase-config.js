@@ -1,13 +1,10 @@
 // ZACMOTION — Firebase (Auth Google + Firestore)
-// Preencha com a config do app Web do teu projeto Firebase.
-// Enquanto estiver com os valores COLE_AQUI, o site roda em modo local
-// (conta memorizada neste navegador). Com a config real, o login vira
-// Firebase Auth com Google e a memória sincroniza no Firestore.
+// Projeto reutilizado: zacvolei (config aplicada em 2026-12-16).
 window.ZACMOTION_FIREBASE_CONFIG = {
-  apiKey: "COLE_AQUI",
-  authDomain: "COLE_AQUI.firebaseapp.com",
-  projectId: "COLE_AQUI",
-  storageBucket: "COLE_AQUI.appspot.com",
-  messagingSenderId: "COLE_AQUI",
-  appId: "COLE_AQUI"
+  apiKey: "AIzaSyB_fZuZcrzPx9HtWwgMyenmwpsHcjdBMf8",
+  authDomain: "zacvolei.firebaseapp.com",
+  projectId: "zacvolei",
+  storageBucket: "zacvolei.firebasestorage.app",
+  messagingSenderId: "938440029469",
+  appId: "1:938440029469:web:54a2a41f43078b8ed79df4"
 };
